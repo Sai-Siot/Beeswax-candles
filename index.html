@@ -21,16 +21,16 @@
     --ratio-n: 0.7142857;
 
     /* 카드 가로 크기: 화면 폭의 92% 또는 화면 높이에 맞춘 크기 중 작은 쪽 */
-    --card-w: min(92vw, calc(82vh * var(--ratio-n)));
+    --card-w: min(88vw, calc(82vh * var(--ratio-n)));
     --radius: 0px;              /* 카드 모서리 둥글기 (0px이면 각진 모서리) */
 
     /* 사이트 바로가기 버튼 스타일 */
     --btn-bg: #ffffff;
     --btn-color: #000000;
-    --btn-radius: 999px;
+    --btn-radius: 9px;
   }
   @supports (height: 100dvh){
-    :root{ --card-w: min(92vw, calc(82dvh * var(--ratio-n))); }
+    :root{ --card-w: min(88vw, calc(82dvh * var(--ratio-n))); }
   }
 
   *{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -65,8 +65,8 @@
     /* 종이가 겹친 느낌: 가장자리 옅은 선 + 위 종이가 아래 종이에 드리우는 그림자 */
     box-shadow:
       0 0 0 1px rgba(255,255,255,.07),
-      0 2px 6px rgba(0,0,0,.45),
-      0 10px 28px rgba(0,0,0,.5);
+      0 2px 6px rgba(0,0,0,.75),
+      0 10px 28px rgba(0,0,0,.35);
     transition: transform .35s cubic-bezier(.22,.9,.3,1), filter .35s, opacity .35s;
     cursor: grab;
   }
@@ -140,9 +140,9 @@
   // x: 좌우 어긋남, y: 아래로 밀림, r: 회전. 숫자를 키우면 더 흐트러져 보입니다.
   var POSE = [
     { x:  0, y:  0, r:  0   },   // 맨 위 카드
-    { x:  4, y:  5, r:  1.1 },
-    { x: -5, y:  9, r: -1.5 },
-    { x:  5, y: 13, r:  1.9 },
+    { x:  3, y:  4, r:  0.9 },
+    { x: -5, y:  9, r: -1.0 },
+    { x:  5, y: 13, r:  1.4 },
     { x: -3, y: 17, r: -0.9 }
   ];
 
