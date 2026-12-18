@@ -168,7 +168,7 @@
     busy = true;
     document.body.classList.add('touched');
     var c = top();
-    c.style.transition = 'transform .32s ease-in, opacity .32s';
+    c.style.transition = 'transform .6s ease-in, opacity .20s';
     c.style.transform = 'translate3d(' + (dir * window.innerWidth * 1.2) + 'px,0,0) rotate(' + (dir * 18) + 'deg)';
     setTimeout(function(){
       c.style.transition = 'none';
