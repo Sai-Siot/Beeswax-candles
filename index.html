@@ -168,7 +168,7 @@
     busy = true;
     document.body.classList.add('touched');
     var c = top();
-    c.style.transition = 'transform .5s cubic-bezier(.2,.7,.3,1), opacity .5s';  // 날아가는 시간 (아래 setTimeout 숫자와 같은 시간으로 맞출 것)
+    c.style.transition = 'transform 2s cubic-bezier(.2,.7,.3,1), opacity 2s';  // 날아가는 시간 (아래 setTimeout 숫자와 같은 시간으로 맞출 것)
     c.style.transform = 'translate3d(' + (dir * window.innerWidth * 1.2) + 'px,0,0) rotate(' + (dir * 18) + 'deg)';
     setTimeout(function(){
       c.style.transition = 'none';
@@ -179,7 +179,7 @@
       c.style.transition = '';
       c.style.opacity = 1;
       busy = false;
-    }, 500);                       // 위 .4s와 같은 시간(ms)
+    }, 2000);                       // 위 .4s와 같은 시간(ms)
   }
 
   stage.addEventListener('pointerdown', function(e){
