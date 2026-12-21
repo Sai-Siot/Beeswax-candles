@@ -10,9 +10,22 @@
   <style>
     :root {
       --canvas-max-width: 430px;
-      --content-width: 92%; /* 393px 기준 약 362px */
+      --content-width: 92%;
       --page-bg: #f4f4f4;
       --card-bg: #ffffff;
+
+      /* ============================================================
+         ★ 반응형 핵심 ★
+         아이폰16(393px) 기준 "디자인 1px"을 화면 너비에 맞춰 늘리고 줄이는 단위.
+         아래부터는 피그마에서 재던 px 숫자를 그대로 쓰고,
+         calc(숫자 * var(--u)) 형태로만 감싸면 모든 기기에서 비율이 유지됩니다.
+         ============================================================ */
+      --u: calc(min(100vw, var(--canvas-max-width)) / 393);
+
+      /* ============================================================
+         ★ 여백 조절 칸 (숫자만 바꾸세요, 단위는 393px 기준 px) ★
+         ============================================================ */
+      --price-gap: 12;   /* 메인 이미지 ↔ 가격 문구 사이 여백 */
     }
 
     * {
@@ -21,8 +34,20 @@
       padding: 0;
     }
 
-    html, body {
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
       background-color: #ffffff; /* 모바일 상단 카메라 홀/하단 바 영역 흰색 통일 */
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh; /* 아이폰 사파리 주소창 높이 변화 대응 */
+      background-color: #ffffff;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      color: #555555;
     }
 
     @media (min-width: 480px) {
@@ -31,23 +56,19 @@
       }
     }
 
-    body {
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      color: #555555;
-    }
-
     .invitation-wrap {
       width: 100%;
       max-width: var(--canvas-max-width);
       background-color: var(--card-bg);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: calc(64px + env(safe-area-inset-top)) 0 calc(48px + env(safe-area-inset-bottom));
+      padding:
+        calc(64 * var(--u) + env(safe-area-inset-top))
+        0
+        calc(48 * var(--u) + env(safe-area-inset-bottom));
       box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
     }
 
@@ -56,14 +77,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 70px;
+      margin-bottom: calc(70 * var(--u));
     }
 
     .logo-img {
       width: 72%;
       height: auto;
       display: block;
-      margin-bottom: 24px;
+      margin-bottom: calc(24 * var(--u));
     }
 
     .store-link-btn {
@@ -87,13 +108,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 72px;
+      margin-bottom: calc(72 * var(--u));
     }
 
     .title-img {
       height: auto;
       display: block;
-      margin-bottom: 14px;
+      margin-bottom: calc(14 * var(--u));
     }
 
     .title-danyang {
@@ -106,13 +127,13 @@
 
     .section-desc {
       font-family: "Pretendard", sans-serif;
-      font-weight: 400;         /* Regular */
-      font-size: 14px;          /* 14pt(px) */
-      line-height: 1.35;        /* 행간 135% */
-      letter-spacing: -0.03em;  /* 자간 -3% */
+      font-weight: 400;                          /* Regular */
+      font-size: max(12px, calc(14 * var(--u))); /* 14 기준, 최소 12px 아래로는 안 작아짐 */
+      line-height: 1.35;                         /* 행간 135% */
+      letter-spacing: -0.03em;                   /* 자간 -3% */
       color: #555555;
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: calc(20 * var(--u));
       word-break: keep-all;
     }
 
@@ -130,13 +151,15 @@
       display: block;
     }
 
-    /* 우측 상단 안쪽 18px, 28x28 버튼 이미지 */
+    /* 우측 상단 안쪽 14, 30x30 버튼 이미지 */
     .circle-btn {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 30px;
-      height: 30px;
+      top: calc(14 * var(--u));
+      right: calc(14 * var(--u));
+      width: calc(30 * var(--u));
+      height: calc(30 * var(--u));
+      min-width: 24px;   /* 너무 작은 화면에서도 터치 가능한 최소 크기 */
+      min-height: 24px;
       display: block;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
@@ -154,12 +177,25 @@
       opacity: 0.7;
     }
 
+    /* 메인 이미지 하단 가격 */
+    .price {
+      width: 100%;
+      margin-top: calc(var(--price-gap) * var(--u)); /* ← 위쪽 :root 의 --price-gap 으로 조절 */
+      font-family: "Pretendard", sans-serif;
+      font-weight: 400;
+      font-size: max(12px, calc(14 * var(--u)));
+      line-height: 1.35;
+      letter-spacing: -0.03em;
+      color: #555555;
+      text-align: center; /* 왼쪽 정렬: left / 오른쪽 정렬: right */
+    }
+
     .footer-tagline {
       width: var(--content-width);
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 24px;
+      gap: calc(10 * var(--u));
+      margin-top: calc(24 * var(--u));
     }
 
     .footer-img-top {
@@ -204,7 +240,7 @@
       </p>
 
       <div class="media-box">
-        <img src="./images/danyang-main.png" alt="단양초 이미지" class="main-img" />
+        <img src="./images/danyang-main.png" alt="단양초 이미지" class="main-img" loading="lazy" decoding="async" />
         <a
           href="https://map.naver.com/p/entry/place/128545646"
           target="_blank"
@@ -215,6 +251,8 @@
           <img src="./images/button.png" alt="이동하기" />
         </a>
       </div>
+
+      <p class="price">KRW.36,000₩</p>
     </section>
 
     <section class="section">
@@ -226,7 +264,7 @@
       </p>
 
       <div class="media-box">
-        <img src="./images/jeongneung-main.png" alt="정릉초 이미지" class="main-img" />
+        <img src="./images/jeongneung-main.png" alt="정릉초 이미지" class="main-img" loading="lazy" decoding="async" />
         <a
           href="https://map.naver.com/p/entry/place/128545646"
           target="_blank"
@@ -237,6 +275,8 @@
           <img src="./images/button.png" alt="이동하기" />
         </a>
       </div>
+
+      <p class="price">KRW.36,000₩</p>
     </section>
 
     <footer class="footer-tagline">
