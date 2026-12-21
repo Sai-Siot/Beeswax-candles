@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
   <title>Sai-Siot</title>
   <!-- Pretendard 웹폰트 -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -25,8 +26,17 @@
       padding: 0;
     }
 
+    html, body {
+      background-color: #ffffff; /* 모바일 상단 카메라 홀/하단 바 영역 흰색 통일 */
+    }
+
+    @media (min-width: 480px) {
+      html, body {
+        background-color: var(--page-bg); /* PC에서만 양옆 연회색 여백 */
+      }
+    }
+
     body {
-      background-color: var(--page-bg);
       display: flex;
       justify-content: center;
       min-height: 100vh;
@@ -42,7 +52,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 64px 0 48px;
+      padding: calc(64px + env(safe-area-inset-top)) 0 calc(48px + env(safe-area-inset-bottom));
       box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
     }
 
@@ -244,7 +254,7 @@
     </section>
 
     <footer class="footer-tagline">
-      <img src="./images/100natural.png" alt="100% natural" class="footer-img-top" />
+      <img src="./images100natural.png" alt="100% natural" class="footer-img-top" />
       <img src="./images/hand-poured.png" alt="hand-poured beeswax" class="footer-img-bottom" />
     </footer>
 
