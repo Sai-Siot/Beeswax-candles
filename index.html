@@ -11,16 +11,16 @@
     :root {
       --canvas-max-width: 430px;
       --content-width: 92%;
-      --page-bg: #f4f4f4;
       --card-bg: #ffffff;
 
       /* ============================================================
          ★ 반응형 핵심 ★
-         아이폰16(393px) 기준 "디자인 1px"을 화면 너비에 맞춰 늘리고 줄이는 단위.
+         아이폰16(393px) 기준 "디자인 1px"을 화면 너비에 맞춰 늘리고 줄이는 단위 (최대 430px 기준).
          아래부터는 피그마에서 재던 px 숫자를 그대로 쓰고,
          calc(숫자 * var(--u)) 형태로만 감싸면 모든 기기에서 비율이 유지됩니다.
          ============================================================ */
       --u: calc(min(100vw, var(--canvas-max-width)) / 393);
+      --u: calc(min(100dvw, var(--canvas-max-width)) / 393);
 
       /* ============================================================
          ★ 여백 조절 칸 (숫자만 바꾸세요, 단위는 393px 기준 px) ★
@@ -37,28 +37,23 @@
     html {
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
-      background-color: #ffffff; /* 모바일 상단 카메라 홀/하단 바 영역 흰색 통일 */
+      background-color: var(--card-bg); /* 모바일 상단 카메라 홀/하단 바 영역 흰색 통일 */
     }
 
     body {
-      display: flex;
-      justify-content: center;
+      width: 100%;
       min-height: 100vh;
       min-height: 100dvh; /* 아이폰 사파리 주소창 높이 변화 대응 */
-      background-color: #ffffff;
+      container-type: inline-size;
+      background-color: var(--card-bg);
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
       color: #555555;
-    }
-
-    @media (min-width: 480px) {
-      html, body {
-        background-color: var(--page-bg); /* PC에서만 양옆 연회색 여백 */
-      }
     }
 
     .invitation-wrap {
       width: 100%;
       max-width: var(--canvas-max-width);
+      margin-inline: auto;
       background-color: var(--card-bg);
       min-height: 100vh;
       min-height: 100dvh;
@@ -67,9 +62,15 @@
       align-items: center;
       padding:
         calc(64 * var(--u) + env(safe-area-inset-top))
-        0
-        calc(48 * var(--u) + env(safe-area-inset-bottom));
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        env(safe-area-inset-right)
+        calc(48 * var(--u) + env(safe-area-inset-bottom))
+        env(safe-area-inset-left);
+    }
+
+    @supports (width: 1cqi) {
+      .invitation-wrap {
+        --u: calc(min(100cqi, var(--canvas-max-width)) / 393);
+      }
     }
 
     .header {
@@ -127,10 +128,10 @@
 
     .section-desc {
       font-family: "Pretendard", sans-serif;
-      font-weight: 400;                          /* Regular */
-      font-size: max(12px, calc(14 * var(--u))); /* 14 기준, 최소 12px 아래로는 안 작아짐 */
-      line-height: 1.35;                         /* 행간 135% */
-      letter-spacing: -0.03em;                   /* 자간 -3% */
+      font-weight: 400;                                    /* Regular */
+      font-size: clamp(0.75rem, calc(14 * var(--u)), 1.875rem); /* 14 기준 비율 유지, 최소 12px ~ 최대 30px */
+      line-height: 1.35;                                   /* 행간 135% */
+      letter-spacing: -0.03em;                             /* 자간 -3% */
       color: #555555;
       text-align: center;
       margin-bottom: calc(20 * var(--u));
@@ -183,7 +184,7 @@
       margin-top: calc(var(--price-gap) * var(--u)); /* ← 위쪽 :root 의 --price-gap 으로 조절 */
       font-family: "Pretendard", sans-serif;
       font-weight: 400;
-      font-size: max(12px, calc(14 * var(--u)));
+      font-size: clamp(0.75rem, calc(14 * var(--u)), 1.875rem);
       line-height: 1.35;
       letter-spacing: -0.03em;
       color: #555555;
